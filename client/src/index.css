@@ -1,0 +1,576 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   NEXUS — Wider, Responsive Application Layout
+   Forest green • Warm cream • Amber
+   ========================================================= */
+
+:root {
+  --paper: 12 18 15;
+  --card: 23 43 33;
+  --ink: 230 238 227;
+  --mute: 154 175 162;
+  --line: 48 69 54;
+
+  --saffron: 245 185 54;
+  --moss: 145 207 121;
+  --coral: 238 120 101;
+
+  --nexus-bg: #0c120f;
+  --nexus-panel: #172b21;
+  --nexus-panel-hover: #1c3528;
+  --nexus-border: rgba(185, 208, 190, 0.15);
+  --nexus-amber: #f5b936;
+  --nexus-muted: #9aafa2;
+
+  --nexus-radius: 18px;
+  --nexus-page-width: 1600px;
+  --nexus-page-gutter: clamp(20px, 3.5vw, 64px);
+}
+
+/* ---------- Base styles ---------- */
+
+@layer base {
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-[#0C120F] text-[#E6EEE3] font-sans antialiased;
+    min-height: 100vh;
+    margin: 0;
+    background-image:
+      radial-gradient(
+        ellipse at 12% 0%,
+        rgba(73, 119, 84, 0.16) 0%,
+        transparent 38%
+      ),
+      radial-gradient(
+        ellipse at 90% 10%,
+        rgba(245, 185, 54, 0.045) 0%,
+        transparent 32%
+      );
+    background-attachment: fixed;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.035em;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(245, 185, 54, 0.32);
+    color: #fff8e7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5b936;
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================================
+   PAGE WIDTH
+   Widen common Tailwind page containers without removing
+   the smaller max-widths used by forms and text fields.
+   ========================================================= */
+
+/* Common outer application containers */
+.max-w-7xl {
+  max-width: min(96%, var(--nexus-page-width)) !important;
+}
+
+.max-w-6xl {
+  max-width: min(96%, 1500px) !important;
+}
+
+.max-w-5xl {
+  max-width: min(96%, 1400px) !important;
+}
+
+/* Keep smaller form and reading containers appropriately sized */
+.max-w-4xl {
+  max-width: min(94%, 1200px);
+}
+
+/* Avoid narrow layouts caused by fixed percentage widths */
+.w-\[90\%\] {
+  width: min(96%, var(--nexus-page-width));
+}
+
+.w-\[85\%\] {
+  width: min(96%, var(--nexus-page-width));
+}
+
+/* Prevent flex and grid children from forcing overflow */
+main,
+section,
+article,
+aside {
+  min-width: 0;
+}
+
+main {
+  width: 100%;
+}
+
+/* ---------- Cards ---------- */
+
+@layer components {
+  .card {
+    @apply rounded-2xl p-5 transition-all duration-300;
+    min-width: 0;
+    background: linear-gradient(
+      145deg,
+      rgba(27, 52, 40, 0.97),
+      rgba(18, 35, 27, 0.97)
+    );
+    border: 1px solid var(--nexus-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-semibold transition-all duration-200;
+    gap: 7px;
+    min-height: 40px;
+    border: 1px solid rgba(185, 208, 190, 0.25);
+    color: #e6eee3;
+    background: rgba(235, 243, 233, 0.045);
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    @apply font-bold;
+    color: #172419;
+    background: linear-gradient(135deg, #f8c84f, #e8a926);
+    border: 1px solid rgba(245, 185, 54, 0.75);
+    box-shadow: 0 5px 16px rgba(245, 185, 54, 0.12);
+  }
+
+  .field {
+    @apply rounded-xl px-3.5 py-2 w-full transition-all duration-200;
+    min-height: 42px;
+    color: #e6eee3;
+    background: rgba(8, 21, 15, 0.78);
+    border: 1px solid rgba(185, 208, 190, 0.19);
+  }
+
+  .field::placeholder {
+    color: #8a9f90;
+    opacity: 1;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: #f5b936;
+    box-shadow: 0 0 0 3px rgba(245, 185, 54, 0.12);
+  }
+
+  .field:disabled,
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .muted {
+    @apply text-sm;
+    color: #9aafa2;
+  }
+}
+
+/* ---------- Hover and active states ---------- */
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: rgba(245, 185, 54, 0.22);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(245, 185, 54, 0.4);
+    background-color: rgba(235, 243, 233, 0.09);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ffd56c, #f5b936);
+    box-shadow: 0 7px 20px rgba(245, 185, 54, 0.2);
+  }
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---------- Existing color utilities ---------- */
+
+@layer utilities {
+  .bg-paper {
+    background-color: rgb(var(--paper));
+  }
+
+  .bg-ink {
+    background-color: rgb(var(--ink));
+  }
+
+  .text-paper {
+    color: rgb(var(--paper));
+  }
+
+  .text-ink {
+    color: rgb(var(--ink));
+  }
+
+  .text-mute {
+    color: rgb(var(--mute));
+  }
+
+  .border-line {
+    border-color: rgb(var(--line));
+  }
+
+  .bg-line {
+    background-color: rgb(var(--line));
+  }
+
+  .bg-saffron {
+    background-color: rgb(var(--saffron));
+  }
+
+  .text-saffron {
+    color: rgb(var(--saffron));
+  }
+
+  .bg-moss {
+    background-color: rgb(var(--moss));
+  }
+
+  .text-moss {
+    color: rgb(var(--moss));
+  }
+
+  .bg-coral {
+    background-color: rgb(var(--coral));
+  }
+
+  .text-coral {
+    color: rgb(var(--coral));
+  }
+}
+
+/* ---------- Forms and native controls ---------- */
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: #f5b936;
+}
+
+select option {
+  background: #172b21;
+  color: #e6eee3;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+/* ---------- Progress bars ---------- */
+
+[role="progressbar"] {
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+[role="progressbar"] > div {
+  border-radius: inherit;
+}
+
+/* ---------- Charts ---------- */
+
+.recharts-cartesian-grid line {
+  stroke: rgba(185, 208, 190, 0.14);
+}
+
+.recharts-text {
+  fill: #9aafa2;
+}
+
+.recharts-default-tooltip {
+  background: #172c23 !important;
+  border: 1px solid rgba(185, 208, 190, 0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- Toast notifications ---------- */
+
+[role="status"] {
+  max-width: min(92vw, 560px);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive layouts ---------- */
+
+@media (min-width: 1600px) {
+  :root {
+    --nexus-page-gutter: 48px;
+  }
+
+  .card {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --nexus-page-gutter: 24px;
+  }
+
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-5xl {
+    max-width: 96% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nexus-page-gutter: 16px;
+  }
+
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-5xl,
+  .max-w-4xl {
+    max-width: 100% !important;
+  }
+
+  .card {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .btn {
+    min-height: 42px;
+  }
+
+  .field {
+    min-height: 43px;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Scrollbars ---------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #45644e transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #36523f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #648269;
+}
+
+/* =========================================================
+   NEXUS — Organic ambient background
+   Organic blobs + orbital rings + soft gradients
+   Decorative only; no application logic changes
+   ========================================================= */
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+
+  background-image:
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(75, 132, 88, 0.17),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 88% 20%,
+      rgba(245, 185, 54, 0.075),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(57, 105, 72, 0.12),
+      transparent 45%
+    );
+  background-attachment: fixed;
+}
+
+/* Organic blurred color forms */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 340px 250px at 12% 24%,
+      rgba(76, 145, 91, 0.16),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 390px 300px at 86% 30%,
+      rgba(245, 185, 54, 0.09),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 320px 380px at 68% 88%,
+      rgba(77, 133, 92, 0.13),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 260px 220px at 25% 82%,
+      rgba(245, 185, 54, 0.055),
+      transparent 76%
+    );
+
+  filter: blur(28px);
+  opacity: 0.9;
+  animation: nexus-ambient-drift 24s ease-in-out infinite alternate;
+}
+
+/* Large, subtle orbital rings */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 88% 18%,
+      transparent 0 105px,
+      rgba(145, 207, 121, 0.11) 106px 107px,
+      transparent 108px 145px,
+      rgba(245, 185, 54, 0.075) 146px 147px,
+      transparent 148px 190px,
+      rgba(145, 207, 121, 0.055) 191px 192px,
+      transparent 193px
+    ),
+    radial-gradient(
+      circle at 10% 82%,
+      transparent 0 125px,
+      rgba(245, 185, 54, 0.07) 126px 127px,
+      transparent 128px 170px,
+      rgba(145, 207, 121, 0.08) 171px 172px,
+      transparent 173px 215px,
+      rgba(145, 207, 121, 0.045) 216px 217px,
+      transparent 218px
+    );
+
+  opacity: 0.8;
+}
+
+/* Keep the actual application above the background */
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Gentle movement for ambient lighting */
+@keyframes nexus-ambient-drift {
+  0% {
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, 1%, 0) scale(1.025);
+  }
+
+  100% {
+    transform: translate3d(-0.5%, 1.5%, 0) scale(1.01);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  body::before {
+    filter: blur(38px);
+    opacity: 0.65;
+  }
+
+  body::after {
+    opacity: 0.45;
+    background-size: 75% auto, 75% auto;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
